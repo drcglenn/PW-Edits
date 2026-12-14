@@ -29,3 +29,20 @@ Edit the SEGS list to change clips, timing or text.
 
 ## Before posting
 - Patient's written marketing authorization on file (shows age and knee replacements)
+
+---
+
+# Version 2: Cinematic cut (build_cine.py)
+
+Modeled on a reference reel's structure (fast intro, text on black, quick-cut montage, moody grade).
+Their audio and branding are not used.
+
+- 15 s, 1080x1920, 24 fps
+- 0 to 1.9 s: 4 quick shots (elliptical in quarter-speed slow-mo from the 120 fps clip)
+- 1.9 to 4.9 s: black screen text: SEVENTY... / two new knees / and still setting / PRs.
+- 4.9 to 12.8 s: 15 cuts at 0.42 s (144 BPM), two slow-mo elliptical beats, ends on the fist bump.
+  Small letter-spaced "205 LB. NEW PR." held in the center
+- 12.8 to 15 s: logo + STAFFORD, TX
+- Grade: crushed blacks, muted color, cool shadows, warm highlights, vignette, light grain
+- Audio: synthesized half-time beat that drops to a low drone under the black-screen text, boom on "PRs."
+- Voiceover idea: record "Seventy. Two new knees. And still setting PRs." timed to the black-screen text (1.9 to 4.9 s)
