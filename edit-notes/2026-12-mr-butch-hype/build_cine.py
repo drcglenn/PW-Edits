@@ -35,7 +35,7 @@ INTRO = [
     ("IMG_7509.MOV", 0.3, CUT, 1, 0.42),
     ("IMG_7511.MOV", 3.0, CUT, 1, 0.52),
     ("IMG_7508.MOV", 6.0, CUT, 1, 0.45),
-    ("IMG_7510.MOV", 2.0, CUT + 0.2, 4, 0.45),   # 120 fps -> quarter speed
+    ("IMG_7510.MOV", 10.0, CUT + 0.2, 1, 0.45),  # sprint interval, real speed
 ]
 MONTAGE = [
     ("IMG_7509.MOV", 0.5, CUT, 1, 0.42),
@@ -44,10 +44,10 @@ MONTAGE = [
     ("IMG_7511.MOV", 4.2, CUT, 1, 0.55),
     ("IMG_7508.MOV", 0.4, CUT, 1, 0.42),
     ("IMG_7508.MOV", 2.6, CUT, 1, 0.48),
-    ("IMG_7510.MOV", 5.0, CUT * 2, 4, 0.45),     # slow-mo beat
+    ("IMG_7510.MOV", 10.6, CUT * 2, 1, 0.45),    # sprint, real speed
     ("IMG_7511.MOV", 7.6, CUT, 1, 0.45),
     ("IMG_7508.MOV", 7.2, CUT, 1, 0.45),
-    ("IMG_7510.MOV", 9.0, CUT * 2, 4, 0.48),     # slow-mo beat
+    ("IMG_7510.MOV", 12.1, CUT * 2, 1, 0.48),    # sprint, real speed
     ("IMG_7509.MOV", 2.6, CUT, 1, 0.45),
     ("IMG_7511.MOV", 9.9, CUT, 1, 0.55),
     ("IMG_7508.MOV", 8.9, CUT, 1, 0.45),

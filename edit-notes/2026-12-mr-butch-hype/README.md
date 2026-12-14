@@ -38,9 +38,9 @@ Modeled on a reference reel's structure (fast intro, text on black, quick-cut mo
 Their audio and branding are not used.
 
 - 15 s, 1080x1920, 24 fps
-- 0 to 1.9 s: 4 quick shots (elliptical in quarter-speed slow-mo from the 120 fps clip)
+- 0 to 1.9 s: 4 quick shots
 - 1.9 to 4.9 s: black screen text: SEVENTY... / two new knees / and still setting / PRs.
-- 4.9 to 12.8 s: 15 cuts at 0.42 s (144 BPM), two slow-mo elliptical beats, ends on the fist bump.
+- 4.9 to 12.8 s: 15 cuts at 0.42 s (144 BPM), ends on the fist bump. All elliptical shots are from the sprint interval (10 to 13 s of IMG_7510) at real speed, no slow-mo.
   Small letter-spaced "205 LB. NEW PR." held in the center
 - 12.8 to 15 s: logo + STAFFORD, TX
 - Grade: crushed blacks, muted color, cool shadows, warm highlights, vignette, light grain
