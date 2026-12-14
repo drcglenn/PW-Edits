@@ -1,0 +1,14 @@
+# Media files live in Google Drive, not git
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.aac
+*.braw
+*.r3d
+# Editor caches
+*.cache
+.DS_Store
