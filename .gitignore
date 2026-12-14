@@ -12,3 +12,6 @@
 # Editor caches
 *.cache
 .DS_Store
+
+# Keep the media assets bundled with skills (sound effects, music, LUTs)
+!.claude/skills/**
