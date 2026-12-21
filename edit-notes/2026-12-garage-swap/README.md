@@ -19,3 +19,15 @@ Look: light contrast and saturation bump, soft vignette. No text.
 
 ## Re-render
 Put the MOVs next to build.py, `python3 build.py`.
+
+---
+
+# Version 2: Car edit (build_caredit.py)
+
+27.4 s, 1080x1920, 30 fps. Original sound kept (song goes on top in Instagram).
+- Speed ramps; slow-mo is frame-interpolated from 30 fps (door reveal, Cadillac wheel)
+- White flash + punch-in zoom + shake on both headlights-on moments
+- Letterbox bars, moody grade, light grain
+- Audio: real speed as recorded, sped-up parts keep pitch, slow-mo parts pitched down into a rumble
+- Cadillac pull-out is one continuous match cut: IMG_7561 14.6-15.8 into IMG_7562 0.8-4.5,
+  both real speed, matched on the car's position, 0.17 s blend, sound carried across. Exhaust roll-by at real speed.
