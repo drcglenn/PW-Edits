@@ -14,9 +14,8 @@ GRADE = ("eq=contrast=1.14:brightness=-0.035:saturation=0.92:gamma=0.94,"
          "unsharp=5:5:0.5,vignette=angle=PI/5,noise=alls=5:allf=t")
 BARS = "drawbox=x=0:y=0:w=iw:h=250:color=black:t=fill,drawbox=x=0:y=ih-250:w=iw:h=250:color=black:t=fill"
 SLOWMO = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
-PUNCH = ("zoompan=z='if(lt(it,0.4),1.18-0.18*it/0.4,1)':"
-         "x='iw/2-(iw/zoom/2)+if(lt(it,0.35),sin(it*95)*14,0)':"
-         "y='ih/2-(ih/zoom/2)+if(lt(it,0.35),cos(it*80)*10,0)':d=1:s=1080x1920:fps=30")
+PUNCH = ("zoompan=z='if(lt(it,0.5),1.12-0.12*(1-pow(1-it/0.5,3)),1)':"
+         "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30")  # smooth zoom, no shake
 FLASH = "fade=t=in:st=0:d=0.28:color=white"
 ENC_V = ["-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p"]
 ENC_A = ["-c:a", "pcm_s16le"]
@@ -48,11 +47,17 @@ def achain(spd, fx, dur):
     if "fadeout" in fx: c.append(f"afade=t=out:st={dur-0.9:.3f}:d=0.9")
     return ",".join(c)
 
-def piece(out, src, a, b, spd=1.0, fx=()):
+def piece(out, src, a, b, spd=1.0, fx=(), astart=None):
+    """astart: play the source's sound at REAL speed from this time instead of speed-changing it
+    (keeps the engine natural under slow-mo and makes the sound continuous across pieces)."""
     dur = (b - a) / spd
-    run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a), "-t", f"{b-a:.3f}", "-i", src,
+    if astart is None:
+        ain, ach = ["-ss", str(a), "-t", f"{b-a:.3f}", "-i", src], achain(spd, fx, dur)
+    else:
+        ain, ach = ["-ss", str(astart), "-t", f"{dur:.3f}", "-i", src], achain(1.0, fx, dur)
+    run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(a), "-t", f"{b-a:.3f}", "-i", src, *ain,
          "-filter_complex", f"[0:v]{vchain(spd, fx, dur)},trim=0:{dur:.4f},setpts=PTS-STARTPTS[v];"
-                            f"[0:a]{achain(spd, fx, dur)}[a]",
+                            f"[1:a]{ach}[a]",
          "-map", "[v]", "-map", "[a]", *ENC_V, *ENC_A, out])
     return dur
 
@@ -76,15 +81,15 @@ PLAN = [
     # intro, calm under the spoken intro
     ("p", ("IMG_7559.mov", 0.3, 4.6)),                       # Camaro rolls out
     # garage door: quick open, slow-mo reveal
-    ("p", ("IMG_7560.mov", 0.0, 1.2, 1.6)),
-    ("p", ("IMG_7560.mov", 1.2, 2.8, 0.45)),
-    ("p", ("IMG_7560.mov", 2.8, 3.6)),
+    ("p", ("IMG_7560.mov", 0.0, 1.2, 1.6, (), 0.0)),
+    ("p", ("IMG_7560.mov", 1.2, 2.8, 0.45, (), 0.75)),
+    ("p", ("IMG_7560.mov", 2.8, 3.6, 1.0, (), 4.31)),
     # Cadillac lights snap on
     ("p", ("IMG_7561.mov", 2.2, 2.7)),
     ("p", ("IMG_7561.mov", 2.7, 4.0, 1.0, ("flash", "punch"))),
     # pull-out: roll, slow-mo on the wheel, then real speed through the angle change
-    ("p", ("IMG_7561.mov", 11.2, 13.1, 1.6)),
-    ("p", ("IMG_7561.mov", 13.1, 14.6, 0.45)),
+    ("p", ("IMG_7561.mov", 11.2, 13.1, 1.6, (), 10.08)),
+    ("p", ("IMG_7561.mov", 13.1, 14.6, 0.45, (), 11.27)),
     ("m", ("IMG_7561.mov", 14.6, 15.8, "IMG_7562.mov", 0.8, 4.5)),   # continuous, exhaust at real speed
     # Camaro back in
     ("p", ("IMG_7563.mov", 1.0, 6.0, 1.7)),

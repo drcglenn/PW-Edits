@@ -26,8 +26,10 @@ Put the MOVs next to build.py, `python3 build.py`.
 
 27.4 s, 1080x1920, 30 fps. Original sound kept (song goes on top in Instagram).
 - Speed ramps; slow-mo is frame-interpolated from 30 fps (door reveal, Cadillac wheel)
-- White flash + punch-in zoom + shake on both headlights-on moments
+- White flash + smooth zoom-in on both headlights-on moments (no shake: Dr. Glenn doesn't like it)
 - Letterbox bars, moody grade, light grain
-- Audio: real speed as recorded, sped-up parts keep pitch, slow-mo parts pitched down into a rumble
+- Audio: real speed as recorded; sped-up parts keep pitch. Under slow-mo, the real-speed sound plays
+  (pitching it down made the engine inaudible on phone speakers). Cadillac sound runs continuously
+  from the roll-out (source 10.08 s) into the match cut and exhaust.
 - Cadillac pull-out is one continuous match cut: IMG_7561 14.6-15.8 into IMG_7562 0.8-4.5,
   both real speed, matched on the car's position, 0.17 s blend, sound carried across. Exhaust roll-by at real speed.
